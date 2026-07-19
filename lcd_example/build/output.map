@@ -1,0 +1,49 @@
+Modules list:
+-------------
+main.o:
+    RODATA            Offs=000000  Size=00000D  Align=00001  Fill=0000
+    MAIN              Offs=000000  Size=00001E  Align=00001  Fill=0000
+    RESETVEC          Offs=000000  Size=000006  Align=00001  Fill=0000
+../libs/lcd/build/lcd.lib(lcd.o):
+    RODATA            Offs=00000D  Size=00000A  Align=00001  Fill=0000
+    ZEROPAGE          Offs=000000  Size=000004  Align=00001  Fill=0000
+    MAIN              Offs=00001E  Size=0000FB  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              000000  000003  000004  00001
+MAIN                  008000  008118  000119  00001
+RODATA                008119  00812F  000017  00001
+RESETVEC              00FFFA  00FFFF  000006  00001
+
+
+Exports list by name:
+---------------------
+lcd_cfg_ptr               000000 RLZ    lcd_config_default        008126 RLA    
+lcd_init                  008100 RLA    lcd_str_ptr               000002 RLZ    
+print_string              0080EF RLA    
+
+
+Exports list by value:
+----------------------
+lcd_cfg_ptr               000000 RLZ    lcd_str_ptr               000002 RLZ    
+print_string              0080EF RLA    lcd_init                  008100 RLA    
+lcd_config_default        008126 RLA    
+
+
+Imports list:
+-------------
+lcd_cfg_ptr (lcd.o):
+    main.o                    ../libs/lcd/lcd.inc(103)
+lcd_config_default (lcd.o):
+    main.o                    ../libs/lcd/lcd.inc(101)
+lcd_init (lcd.o):
+    main.o                    ../libs/lcd/lcd.inc(97)
+lcd_str_ptr (lcd.o):
+    main.o                    ../libs/lcd/lcd.inc(104)
+print_string (lcd.o):
+    main.o                    ../libs/lcd/lcd.inc(100)
+

@@ -1,0 +1,48 @@
+Modules list:
+-------------
+main.o:
+    MAIN              Offs=000000  Size=000036  Align=00001  Fill=0000
+    RESETVEC          Offs=000000  Size=000006  Align=00001  Fill=0000
+../libs/timer/build/timer.lib(timer.o):
+    BSS               Offs=000000  Size=000070  Align=00001  Fill=0000
+    ZEROPAGE          Offs=000000  Size=000008  Align=00001  Fill=0000
+    MAIN              Offs=000036  Size=0000DB  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              000000  000007  000008  00001
+BSS                   000200  00026F  000070  00001
+MAIN                  008000  008110  000111  00001
+RESETVEC              00FFFA  00FFFF  000006  00001
+
+
+Exports list by name:
+---------------------
+timer_init                008036 RLA    timer_interval_ptr        000002 RLZ    
+timer_irq                 008107 RLA    timer_register            0080B7 RLA    
+timer_update              00805D RLA    
+
+
+Exports list by value:
+----------------------
+timer_interval_ptr        000002 RLZ    timer_init                008036 RLA    
+timer_update              00805D RLA    timer_register            0080B7 RLA    
+timer_irq                 008107 RLA    
+
+
+Imports list:
+-------------
+timer_init (timer.o):
+    main.o                    ../libs/timer/timer.inc(60)
+timer_interval_ptr (timer.o):
+    main.o                    ../libs/timer/timer.inc(67)
+timer_irq (timer.o):
+    main.o                    ../libs/timer/timer.inc(64)
+timer_register (timer.o):
+    main.o                    ../libs/timer/timer.inc(62)
+timer_update (timer.o):
+    main.o                    ../libs/timer/timer.inc(61)
+
